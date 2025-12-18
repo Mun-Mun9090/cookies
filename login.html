@@ -3,147 +3,247 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Login - Login Dashboard System</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+        * {
             margin: 0;
-        }
-        .container {
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-            width: 100%;
-            max-width: 400px;
-        }
-        h2 {
-            text-align: center;
-            color: #333;
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
-            color: #555;
-            font-weight: bold;
-        }
-        input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 14px;
+            padding: 0;
             box-sizing: border-box;
         }
-        input:focus {
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-section {
+            padding: 40px;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
             outline: none;
             border-color: #667eea;
-            box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
-        button {
+
+        .btn {
             width: 100%;
-            padding: 10px;
-            background: #667eea;
-            color: white;
+            padding: 12px;
             border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            font-weight: bold;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.3s;
         }
-        button:hover {
-            background: #764ba2;
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-bottom: 10px;
         }
-        .message {
-            margin-top: 10px;
-            padding: 10px;
-            border-radius: 5px;
-            text-align: center;
-            display: none;
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
         }
-        .message.error {
-            background: #f8d7da;
-            color: #721c24;
-            display: block;
-        }
-        .link {
+
+        .toggle-form {
             text-align: center;
             margin-top: 15px;
+            color: #666;
+            font-size: 14px;
         }
-        .link a {
+
+        .toggle-form a {
             color: #667eea;
+            cursor: pointer;
+            font-weight: 600;
             text-decoration: none;
         }
-        .link a:hover {
+
+        .toggle-form a:hover {
             text-decoration: underline;
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .message.error {
+            background: #fee;
+            color: #c00;
+            display: block;
+        }
+
+        .message.success {
+            background: #efe;
+            color: #0a0;
+            display: block;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h2>Login</h2>
-        <form id="loginForm">
-            <div class="form-group">
-                <label for="username">Username:</label>
-                <input type="text" id="username" required>
+        <!-- Login Form -->
+        <div class="form-section">
+            <div class="form-header">
+                <h1>Welcome Back</h1>
+                <p>Login to your account</p>
             </div>
-            <div class="form-group">
-                <label for="password">Password:</label>
-                <input type="password" id="password" required>
-            </div>
-            <button type="submit">Login</button>
-            <div id="message" class="message"></div>
-        </form>
-        <div class="link">
-            <p>Don't have an account? <a href="register.html">Register</a></p>
+            <div id="loginMessage" class="message"></div>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginUsername">Username *</label>
+                    <input type="text" id="loginUsername" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password *</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <div class="toggle-form">
+                    Don't have an account? <a href="register.html">Register here</a>
+                </div>
+            </form>
         </div>
     </div>
 
     <script>
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
-            const messageDiv = document.getElementById('message');
+        // ===== LOGIN HANDLER =====
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            const messageDiv = document.getElementById('loginMessage');
 
-            // Retrieve users from localStorage
-            let users = JSON.parse(localStorage.getItem('users')) || [];
+            // Clear previous message
+            messageDiv.textContent = '';
+            messageDiv.className = 'message';
 
-            // Find user with matching credentials
-            const user = users.find(u => u.username === username && u.password === password);
-
-            if (!user) {
-                messageDiv.textContent = 'Invalid username or password!';
-                messageDiv.className = 'message error';
+            // Validation
+            if (!username || !password) {
+                messageDiv.textContent = '❌ Please enter username and password!';
+                messageDiv.classList.add('error');
                 return;
             }
 
-            // Store login data in cookies
-            setCookie('username', user.username, 7);
-            setCookie('fullName', user.fullName, 7);
-            setCookie('email', user.email, 7);
+            // Retrieve user from cookie
+            const userDataStr = getCookie('user_' + username);
+
+            if (!userDataStr) {
+                messageDiv.textContent = '❌ User not found! Please register first.';
+                messageDiv.classList.add('error');
+                return;
+            }
+
+            const userData = JSON.parse(userDataStr);
+
+            // Validate password
+            if (userData.password !== password) {
+                messageDiv.textContent = '❌ Invalid password!';
+                messageDiv.classList.add('error');
+                return;
+            }
+
+            // Login successful - store session cookie
             setCookie('isLoggedIn', 'true', 7);
+            setCookie('currentUser', username, 7);
 
-            // Redirect to home page
-            window.location.href = 'home.html';
-        });
+            messageDiv.textContent = '✅ Login successful! Redirecting to dashboard...';
+            messageDiv.classList.add('success');
 
-        // Function to set cookie
+            // Redirect to dashboard after 1 second
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1000);
+        }
+
+        // ===== COOKIE MANAGEMENT =====
         function setCookie(name, value, days) {
             const date = new Date();
             date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
-            const expires = "expires=" + date.toUTCString();
-            document.cookie = name + "=" + value + ";" + expires + ";path=/";
+            const expires = 'expires=' + date.toUTCString();
+            document.cookie = name + '=' + value + ';' + expires + ';path=/';
+        }
+
+        function getCookie(name) {
+            const nameEQ = name + '=';
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                let cookie = cookies[i].trim();
+                if (cookie.indexOf(nameEQ) === 0) {
+                    return cookie.substring(nameEQ.length);
+                }
+            }
+            return null;
         }
     </script>
 </body>

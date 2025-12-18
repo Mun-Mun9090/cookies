@@ -3,164 +3,269 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registration</title>
+    <title>Register - Login Dashboard System</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+        * {
             margin: 0;
-        }
-        .container {
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-            width: 100%;
-            max-width: 400px;
-        }
-        h2 {
-            text-align: center;
-            color: #333;
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
-            color: #555;
-            font-weight: bold;
-        }
-        input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 14px;
+            padding: 0;
             box-sizing: border-box;
         }
-        input:focus {
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-section {
+            padding: 40px;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
             outline: none;
             border-color: #667eea;
-            box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
-        button {
+
+        .btn {
             width: 100%;
-            padding: 10px;
-            background: #667eea;
-            color: white;
+            padding: 12px;
             border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            font-weight: bold;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.3s;
         }
-        button:hover {
-            background: #764ba2;
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-bottom: 10px;
         }
-        .message {
-            margin-top: 10px;
-            padding: 10px;
-            border-radius: 5px;
-            text-align: center;
-            display: none;
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
         }
-        .message.success {
-            background: #d4edda;
-            color: #155724;
-            display: block;
-        }
-        .message.error {
-            background: #f8d7da;
-            color: #721c24;
-            display: block;
-        }
-        .link {
+
+        .toggle-form {
             text-align: center;
             margin-top: 15px;
+            color: #666;
+            font-size: 14px;
         }
-        .link a {
+
+        .toggle-form a {
             color: #667eea;
+            cursor: pointer;
+            font-weight: 600;
             text-decoration: none;
         }
-        .link a:hover {
+
+        .toggle-form a:hover {
             text-decoration: underline;
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .message.error {
+            background: #fee;
+            color: #c00;
+            display: block;
+        }
+
+        .message.success {
+            background: #efe;
+            color: #0a0;
+            display: block;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h2>Create Account</h2>
-        <form id="registerForm">
-            <div class="form-group">
-                <label for="fullName">Full Name:</label>
-                <input type="text" id="fullName" required>
+        <!-- Registration Form -->
+        <div class="form-section">
+            <div class="form-header">
+                <h1>Create Account</h1>
+                <p>Sign up to get started</p>
             </div>
-            <div class="form-group">
-                <label for="username">Username:</label>
-                <input type="text" id="username" required>
-            </div>
-            <div class="form-group">
-                <label for="email">Email:</label>
-                <input type="email" id="email" required>
-            </div>
-            <div class="form-group">
-                <label for="password">Password:</label>
-                <input type="password" id="password" required>
-            </div>
-            <button type="submit">Register</button>
-            <div id="message" class="message"></div>
-        </form>
-        <div class="link">
-            <p>Already have an account? <a href="login.html">Login</a></p>
+            <div id="registerMessage" class="message"></div>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="regFirstName">First Name *</label>
+                    <input type="text" id="regFirstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regLastName">Last Name *</label>
+                    <input type="text" id="regLastName" name="lastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email *</label>
+                    <input type="email" id="regEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="regUsername">Username *</label>
+                    <input type="text" id="regUsername" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password (min 6 chars) *</label>
+                    <input type="password" id="regPassword" name="password" minlength="6" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+                <div class="toggle-form">
+                    Already have an account? <a href="login.html">Login here</a>
+                </div>
+            </form>
         </div>
     </div>
 
     <script>
-        document.getElementById('registerForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const fullName = document.getElementById('fullName').value;
-            const username = document.getElementById('username').value;
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            const messageDiv = document.getElementById('message');
+        // ===== REGISTRATION HANDLER =====
+        function handleRegister(event) {
+            event.preventDefault();
+            const firstName = document.getElementById('regFirstName').value.trim();
+            const lastName = document.getElementById('regLastName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const username = document.getElementById('regUsername').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+            const messageDiv = document.getElementById('registerMessage');
 
-            // Retrieve existing users from localStorage (acts as database)
-            let users = JSON.parse(localStorage.getItem('users')) || [];
+            // Clear previous message
+            messageDiv.textContent = '';
+            messageDiv.className = 'message';
 
-            // Check if username already exists
-            if (users.some(user => user.username === username)) {
-                messageDiv.className = 'message error';
-                messageDiv.textContent = 'Username already exists!';
+            // Validation
+            if (!firstName || !lastName || !email || !username || !password) {
+                messageDiv.textContent = '❌ All fields are required!';
+                messageDiv.classList.add('error');
                 return;
             }
 
-            // Store user data in localStorage
-            users.push({
-                fullName: fullName,
-                username: username,
+            if (password.length < 6) {
+                messageDiv.textContent = '❌ Password must be at least 6 characters!';
+                messageDiv.classList.add('error');
+                return;
+            }
+
+            // Check if username already exists
+            if (getCookie('user_' + username)) {
+                messageDiv.textContent = '❌ Username already exists!';
+                messageDiv.classList.add('error');
+                return;
+            }
+
+            // Store user data in cookie
+            const userData = {
+                firstName: firstName,
+                lastName: lastName,
                 email: email,
+                username: username,
                 password: password
-            });
+            };
 
-            localStorage.setItem('users', JSON.stringify(users));
+            setCookie('user_' + username, JSON.stringify(userData), 7);
 
-            messageDiv.className = 'message success';
-            messageDiv.textContent = 'Registration successful! Redirecting to login...';
-
-            setTimeout(() => {
-                window.location.href = 'login.html';
-            }, 1500);
+            // Show success message
+            messageDiv.textContent = '✅ Registration successful! Redirecting to login...';
+            messageDiv.classList.add('success');
 
             // Clear form
             document.getElementById('registerForm').reset();
-        });
+
+            // Redirect to login after 1.5 seconds
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1500);
+        }
+
+        // ===== COOKIE MANAGEMENT =====
+        function setCookie(name, value, days) {
+            const date = new Date();
+            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+            const expires = 'expires=' + date.toUTCString();
+            document.cookie = name + '=' + value + ';' + expires + ';path=/';
+        }
+
+        function getCookie(name) {
+            const nameEQ = name + '=';
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                let cookie = cookies[i].trim();
+                if (cookie.indexOf(nameEQ) === 0) {
+                    return cookie.substring(nameEQ.length);
+                }
+            }
+            return null;
+        }
     </script>
 </body>
 </html>
